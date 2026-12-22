@@ -1,22 +1,91 @@
+/*
+==================================================
+Last Updated: 12/22/2026
+Updated By: Christian Tampus
+Version: [1]
+==================================================
+*/
+
+/*
+==================================================
+Program Start
+==================================================
+*/
+console.log("[SYSTEM MESSAGE] app.js: Program Start!");
+
+/*
+==================================================
+Dependencies
+==================================================
+*/
 import express from "express";
-import { checkDatabase } from "../database/db.js";
+import {checkDatabase} from "../database/db.js";
 
-const app = express();
+/*
+==================================================
+Constants
+==================================================
+*/
+const APP = express();
 
-app.get("/api/health", async (_req, res) => {
-  res.set("Cache-Control", "no-store");
+/*
+==================================================
+API: test
+==================================================
+*/
+APP.get("/api/test", async(request, response) => {
+  response.set("Cache-Control", "no-store");
+
   try {
+    /*
+    ==================================================
+    This calls the checkDatabase() function from db.js to verify that the application can connect to the database
+    ==================================================
+    */
     await checkDatabase();
-    res.json({ api: "online", database: "connected" });
+
+    response.json({
+      api: "online",
+      database: "connected"
+    });
   } catch (error) {
-    console.error("Database check failed", error.code ?? error.name);
-    res.status(503).json({ api: "online", database: "unavailable" });
+    if (error.code) {
+      console.error("[SYSTEM ERROR] app.js: checkDatabase() Failed! Error Code: ", error.code);
+    } else if (error.name) {
+      console.error("[SYSTEM ERROR] app.js: checkDatabase() Failed! Error Name: ", error.name);
+    } else {
+      console.error("[SYSTEM ERROR] app.js: checkDatabase() Failed! Error Code Unknown!");
+    }
+
+    response.status(503).json({
+      api: "online",
+      database: "unavailable"
+    });
   }
 });
 
-// Keep unknown API routes out of the React frontend.
-app.use("/api", (_req, res) => {
-  res.status(404).json({ error: "Unknown API route" });
+
+/*
+==================================================
+Keep unknown API routes out of the React frontend
+==================================================
+*/
+APP.use("/api", (request, response) => {
+  response.status(404).json({
+    error: "Invalid API Route!"
+  });
 });
 
-export default app;
+/*
+==================================================
+Export The Express APP for server.js to use
+==================================================
+*/
+export default APP;
+
+/*
+==================================================
+Program End
+==================================================
+*/
+console.log("[SYSTEM MESSAGE] app.js: Program End!");

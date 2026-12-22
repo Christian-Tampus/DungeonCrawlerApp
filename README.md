@@ -1,2 +1,4 @@
 # Dungeon Crawler App
-## Update Me Last!
+## Version [1]
+### Last Update: 12/22/2026
+#### Update This README.md Description Later!
