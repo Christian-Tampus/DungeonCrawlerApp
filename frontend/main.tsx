@@ -1,8 +1,8 @@
 /*
 ==================================================
-Last Updated: 12/22/2026
+Last Updated: 12/23/2026
 Updated By: Christian Tampus
-Version: [1]
+Version: [2]
 ==================================================
 */
 
@@ -27,7 +27,7 @@ import "./styles.css";
 Create React root and render the application
 ==================================================
 */
-createRoot(document.getElementById("root")!).render(<App/>);
+createRoot(document.getElementById("mainRootDiv")!).render(<App/>);
 
 /*
 ==================================================

@@ -1,60 +1,301 @@
 /*
 ==================================================
-Last Updated: 12/22/2026
+Last Updated: 12/23/2026
 Updated By: Christian Tampus
-Version: [1]
+Version: [2]
 ==================================================
 */
 
+/*
+==================================================
+Default CSS for desktop screens
+==================================================
+*/
 body {
   margin: 0;
+  min-height: 100vh;
+  background-image: url("/images/loginScreenBackground.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: url("/images/cursorArrow.png") 1 1, default;
+}
+
+button, a {
+  cursor: url("/images/cursorPointer.png") 13 1, pointer;
+}
+
+input, textarea {
+  cursor: url("/images/cursorIBeam.png") 16 16, text;
+}
+
+#LoginScreenMainDiv {
+  background-color: #146de8;
+  height: 600px;
+  width: 800px;
+  border: 3px solid white;
+  border-radius: 10px;
+  box-shadow: 0px 0px 20px 5px gold;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+}
+
+#LoginScreenHeaderDiv {
+  width: 100%;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  border-bottom: 2px solid white;
+}
+
+#LoginScreenGameIcon {
+  width: 80px;
+  height: 80px;
+  border: 3px solid white;
+  border-radius: 10px;
+  margin: 6px 20px 6px 20px;
+}
+
+#LoginScreenHeaderTextContainerDiv {
+  color: white;
+  width: 100%;
+  height: 100%;
+  font-family: "Century Gothic";
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+#LoginScreenHeaderTextMainTitle {
+  height: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 30px;
+}
+
+#LoginScreenHeaderTextSubTitle {
+  height: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 20px;
+}
+
+#LoginScreenContainerDiv {
+  height: 100%;
+}
+
+#LoginScreenForm {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+#LoginScreenInputsDiv {
+  place-self: stretch center;
+  width: 90%;
+  display: grid;
+  grid-template-columns: 1fr 4fr;
+  align-content: space-evenly;
+  align-items: center;
+  column-gap: 10px;
+}
+
+.LoginScreenLabel {
+  color: white;
+  font-family: "Century Gothic";
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 25px;
+  text-align: right;
+}
+
+.LoginScreenInput {
+  color: white;
+  font-family: "Century Gothic";
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 25px;
+  border: 2px solid white;
+  border-radius: 5px;
+  background-color: gray;
+}
+
+.LoginScreenInput:focus {
+  outline: none;
+  border-color: white;
+  box-shadow: 0px 0px 20px 5px gold;
+}
+
+.LoginScreenInput::placeholder {
+  color: white;
+}
+
+.LoginScreenButton {
+  grid-column: 1 / -1;
+  color: white;
+  font-family: "Century Gothic";
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 25px;
+  background-color: green;
+  border: 2px solid white;
+  border-radius: 5px;
+  height: 60px;
   display: grid;
   place-items: center;
-  min-height: 100svh;
-  text-align: center;
-  background: radial-gradient(ellipse at center, #242032, #0e0f19 70%);
-  color: #fbe7bd;
-  font: 1rem system-ui, sans-serif;
+  transition: all 0.5s ease;
 }
 
-main {
-  padding: 1rem;
+.LoginScreenButton:hover {
+  outline: none;
+  border-color: white;
+  box-shadow: 0px 0px 20px 5px gold;
+  font-size: 35px;
+  background-color: darkgreen;
 }
 
-h1 {
-  margin: 0.25em 0;
-  font: bold clamp(2rem, 7vw, 4.5rem) Georgia, serif;
+/*
+==================================================
+Media Query for tablet screens
+==================================================
+*/
+@media (480px < width <= 1280px) and (480px < height <= 1280px) {
+  #LoginScreenMainDiv {
+    height: 35%;
+    width: 70%;
+  }
+
+  #LoginScreenHeaderDiv {
+    height: 80px;
+  }
+
+  #LoginScreenGameIcon {
+    width: 60px;
+    height: 60px;
+    margin: 6px 10px 6px 10px;
+  }
+
+  #LoginScreenHeaderTextContainerDiv {
+    flex: 1;
+    min-width: 0;
+    letter-spacing: 0.05em;
+  }
+
+  #LoginScreenHeaderTextMainTitle {
+    font-size: 18px;
+    line-height: 1.1;
+  }
+
+  #LoginScreenHeaderTextSubTitle {
+    font-size: 12px;
+  }
+
+  #LoginScreenContainerDiv {
+    height: 100%;
+  }
+
+  #LoginScreenForm {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .LoginScreenLabel {
+    letter-spacing: 0.05em;
+    font-size: 20px;
+  }
+
+  .LoginScreenInput {
+    letter-spacing: 0.05em;
+    font-size: 20px;
+    min-width: 0;
+  }
+
+  .LoginScreenInput::placeholder {
+    color: white;
+  }
+
+  .LoginScreenButton {
+    letter-spacing: 0.05em;
+    font-size: 20px;
+    height: 50px;
+  }
+
+  .LoginScreenButton:hover {
+    font-size: 30px;
+  }
 }
 
-p {
-  color: #ffb593;
-}
+/*
+==================================================
+Media Query for phone screens
+==================================================
+*/
+@media (width <= 480px) or (height <= 480px) {
+  #LoginScreenMainDiv {
+    height: 90%;
+    width: 90%;
+  }
 
-.connected {
-  color: #8ce4bb;
-}
+  #LoginScreenHeaderDiv {
+    height: 60px;
+  }
 
-.checking {
-  color: #cbc7d9;
-}
+  #LoginScreenGameIcon {
+    width: 40px;
+    height: 40px;
+    margin: 6px 5px 6px 5px;
+  }
 
-button {
-  margin-top: 1rem;
-  padding: 0.65rem 1.25rem;
-  background: #f4cb82;
-  color: #21192c;
-  border: 0;
-  border-radius: 0.35rem;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
+  #LoginScreenHeaderTextContainerDiv {
+    flex: 1;
+    min-width: 0;
+    letter-spacing: 0.025em;
+  }
 
-button:hover {
-  background: #ffe3ac;
-}
+  #LoginScreenHeaderTextMainTitle {
+    font-size: 15px;
+    line-height: 1.1;
+  }
 
-button:disabled {
-  opacity: 0.65;
-  cursor: wait; 
+  #LoginScreenHeaderTextSubTitle {
+    font-size: 10px;
+  }
+
+  #LoginScreenContainerDiv {
+    height: 100%;
+  }
+
+  #LoginScreenForm {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .LoginScreenLabel {
+    letter-spacing: 0.025em;
+    font-size: 15px;
+  }
+
+  .LoginScreenInput {
+    letter-spacing: 0.025em;
+    font-size: 15px;
+    min-width: 0;
+  }
+
+  .LoginScreenInput::placeholder {
+    color: white;
+  }
+
+  .LoginScreenButton {
+    letter-spacing: 0.025em;
+    font-size: 15px;
+    height: 40px;
+  }
+
+  .LoginScreenButton:hover {
+    font-size: 25px;
+  }
 }
