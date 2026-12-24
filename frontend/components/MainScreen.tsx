@@ -1,8 +1,8 @@
 /*
 ==================================================
-Last Updated: 12/23/2026
+Last Updated: 12/24/2026
 Updated By: Christian Tampus
-Version: [1]
+Version: [2]
 ==================================================
 */
 
@@ -15,13 +15,23 @@ console.log("[SYSTEM MESSAGE] MainScreen.tsx: Program Start!");
 
 /*
 ==================================================
+Dependencies
+==================================================
+*/
+import {useState} from "react";
+import {playHoverSFX, playButtonClickSFX} from "../SoundEffects";
+
+/*
+==================================================
 Component: MainScreen (Main screen component for the Dungeon Crawler App)
 ==================================================
 */
 export default function MainScreen() {
+    const [FINISHED_LOGIN_ANIMATION, setFINISHED_LOGIN_ANIMATION] = useState<boolean>(false);
+
     return (
-        <div>
-            MAIN SCREEN!
+        <div id="MainScreenDiv">
+            MAIN SCREEN HERE! MAKE SURE TO DO THE LINK START SAO STYLE LOGIN ANIMATION BEFORE SHOWING GameScreen COMPONENT!
         </div>
     );
 }

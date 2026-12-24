@@ -1,8 +1,8 @@
 /*
 ==================================================
-Last Updated: 12/22/2026
+Last Updated: 12/24/2026
 Updated By: Christian Tampus
-Version: [1]
+Version: [2]
 ==================================================
 */
 
@@ -20,6 +20,7 @@ Dependencies
 */
 import express from "express";
 import {checkDatabase} from "../database/db.js";
+import authentication from "./authentication.js";
 
 /*
 ==================================================
@@ -30,40 +31,18 @@ const APP = express();
 
 /*
 ==================================================
-API: test
+Middleware
 ==================================================
 */
-APP.get("/api/test", async(request, response) => {
-  response.set("Cache-Control", "no-store");
+APP.use(express.json());
+APP.use(express.urlencoded({extended: false}));
 
-  try {
-    /*
-    ==================================================
-    This calls the checkDatabase() function from db.js to verify that the application can connect to the database
-    ==================================================
-    */
-    await checkDatabase();
-
-    response.json({
-      api: "online",
-      database: "connected"
-    });
-  } catch (error) {
-    if (error.code) {
-      console.error("[SYSTEM ERROR] app.js: checkDatabase() Failed! Error Code: ", error.code);
-    } else if (error.name) {
-      console.error("[SYSTEM ERROR] app.js: checkDatabase() Failed! Error Name: ", error.name);
-    } else {
-      console.error("[SYSTEM ERROR] app.js: checkDatabase() Failed! Error Code Unknown!");
-    }
-
-    response.status(503).json({
-      api: "online",
-      database: "unavailable"
-    });
-  }
-});
-
+/*
+==================================================
+API Routes
+==================================================
+*/
+APP.use("/api", authentication);
 
 /*
 ==================================================

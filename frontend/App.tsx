@@ -1,8 +1,8 @@
 /*
 ==================================================
-Last Updated: 12/23/2026
+Last Updated: 12/24/2026
 Updated By: Christian Tampus
-Version: [2]
+Version: [3]
 ==================================================
 */
 
@@ -21,6 +21,7 @@ Dependencies
 import {useState} from "react";
 import LoginScreen from "./components/LoginScreen";
 import MainScreen from "./components/MainScreen";
+import {playHoverSFX, playButtonClickSFX} from "./SoundEffects";
 
 /*
 ==================================================
